@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+
+<body>
+{% block content %}
+
+    <h1>{{ title }}</h1>
+
+
+
+    <ul>
+        {% for p in posts %}
+        <li><div class="article-panel">
+            <p class="first">Category: {{p.cat.name}} | author: {{ p.author.username|default:"Unknown" }}</p>
+            <p class="last">Date: {{p.time_update|date:"d-m-Y H:i:s"}}</p>
+        </div>
+            <h2>{{ p.title }}</h2>
+            {% autoescape off %}
+            <p>{{p.content|linebreaks|truncatewords:20 }}</p>
+            {% endautoescape %}
+            <button class="btn btn-outline-secondary" type="button"><a href="{{ p.get_absolute_url }}">Read more</a></button>
+            {% if not forloop.last %}
+            <hr>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+
+
+{% endblock %}
+
+{% block navigation %}
+{% if page_obj.has_other_pages %}
+<nav aria-label="...">
+    <ul class="pagination pagination-lg">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Предедущая</a>
+        </li>
+        {% endif %}
+
+        {% for p in paginator.page_range %}
+        {% if page_obj.number == p %}
+        <li class="page-item active" aria-current="page">
+         <span class="page-link">{{ p }}</span>
+        </li>
+        {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2 %}
+        <li class="page-item"><a class="page-link" href="?page={{ p }}">{{ p }}</a></li>
+        {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Следующая</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,4 @@
+{% for cat in cats %}
+
+<a class="nav-item nav-link link-body-emphasis active" href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+{% endfor %}

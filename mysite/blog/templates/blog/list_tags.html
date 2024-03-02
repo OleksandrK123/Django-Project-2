@@ -1,0 +1,12 @@
+{% if tags %}
+    <ul class="tags_list">
+        <p>Tags</p>
+        {% for t in tags %}
+        <span class="badge d-flex align-items-center p-1 pe-2 text-light-emphasis bg-light-subtle border border-dark-subtle rounded-pill">
+             <a href="{{ t.get_absolute_url }}">{{t.tag}}</a></label></li>
+    <span class="vr mx-2"></span>
+
+  </span>
+        {% endfor %}
+    </ul>
+{% endif %}
